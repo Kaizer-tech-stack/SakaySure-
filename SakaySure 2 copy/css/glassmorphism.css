@@ -1,0 +1,21 @@
+body {
+  background-image:
+    radial-gradient(ellipse at 88% 0%, #acd6b44a, transparent 45%),
+    radial-gradient(ellipse at 0% 65%, #91bba52a, transparent 42%);
+  background-attachment: fixed;
+}
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@supports (
+  (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))
+) {
+  .glass {
+    background: var(--glass);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}

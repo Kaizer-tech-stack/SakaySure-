@@ -1,0 +1,4 @@
+export function openStore(){return new Promise((resolve,reject)=>{const req=indexedDB.open('sakaysure-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('state');req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result)})}
+export async function loadState(db,key='guest'){return new Promise((resolve,reject)=>{const req=db.transaction('state','readonly').objectStore('state').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+export async function saveState(db,state,key='guest'){return new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(state,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+export async function deleteState(db,key){return new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}

@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {optimize} from '../js/core/optimizer.js';import {predict} from '../js/core/prediction.js';import {weekSummary} from '../js/features/budget.js';
+const edges=JSON.parse(fs.readFileSync(new URL('../data/routes.json',import.meta.url)));const base={edges,direction:'outbound',date:'2026-11-30',departure:'06:25',arrival:'07:30',budget:100,priority:'balanced'};
+test('mixed ride meets budget and arrival constraints',()=>{const {options}=optimize(base);assert.equal(options[0].name,'Mixed transportation');assert.equal(options[0].fare,95);assert.equal(options[0].duration,55);assert.equal(options[0].feasible,true)});
+test('cost priority selects public if time permits',()=>{assert.equal(optimize({...base,arrival:'09:00',budget:60,priority:'cost'}).options[0].fare,60)});
+test('comfort can favor direct ride',()=>{assert.equal(optimize({...base,budget:250,priority:'comfort'}).options[0].transfers,0)});
+test('insufficient budget gives no feasible paths',()=>{assert.equal(optimize({...base,budget:40}).options.some(o=>o.feasible),false)});
+test('blocked train removes feasible connections',()=>{assert.equal(optimize({...base,blocked:['outbound-r']}).options.some(o=>o.feasible),false)});
+test('boarding outside saved service hours disallows path',()=>{const modified=edges.map(e=>e.id==='outbound-r'?{...e,open:'08:00',close:'20:00'}:e);assert.equal(optimize({...base,edges:modified}).options.some(o=>o.feasible),false)});
+test('return journey supported',()=>{assert.equal(optimize({...base,direction:'return',arrival:'09:00',priority:'cost'}).options[0].fare,60)});
+test('KNN requires at least three records and uses nearest observations',()=>{const edge=edges[0];assert.equal(predict(edge,[],'2026-11-30',385).source,'Saved estimate');const rows=[0,1,2].map(i=>({edgeId:edge.id,date:'2026-11-30',time:'06:25',wait:10+i,ride:20}));assert.deepEqual(predict(edge,rows,'2026-11-30',385),{wait:11,ride:20,source:'KNN estimate',samples:3})});
+test('weekly budget sums actual logged records only',()=>{const w=weekSummary([{date:'2026-11-30',fare:95},{date:'2026-11-29',fare:60}],700,new Date(2026,10,30,12));assert.equal(w.spent,95);assert.equal(w.remaining,605)});
+import {planWeek} from '../js/features/weekly.js';
+test('recovery starts at station and excludes previously traveled legs',()=>{const o=optimize({...base,origin:'Station',budget:25}).options[0];assert.equal(o.fare,25);assert.equal(o.legs.length,1);assert.equal(o.feasible,true)});
+test('weekly planner optimizes all feasible trips within remaining allowance',()=>{const trips=[{...base,priority:'time',weight:3},{...base,arrival:'09:00',priority:'cost',weight:1}];const w=planWeek({trips,edges,budget:155});assert.equal(w.total,155);assert.equal(w.choices.length,2);assert.equal(w.remaining,0)});
+test('weekly planner reports impossible total',()=>{const trips=[base,base];assert.ok(planWeek({trips,edges,budget:100}).error)});

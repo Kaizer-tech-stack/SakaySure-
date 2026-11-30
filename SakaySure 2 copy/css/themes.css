@@ -1,0 +1,15 @@
+:root[data-theme="dark"] {
+  --bg: #111b17;
+  --surface: #19251e;
+  --ink: #eef4ef;
+  --muted: #a9bcb0;
+  --line: #374b40;
+  --brand: #9ce2b6;
+  --on-brand: #13251b;
+  --accent: #294a36;
+  --glass: rgba(31, 50, 39, 0.69);
+  --glass-border: rgba(190, 228, 199, 0.19);
+  --danger: #ffb4a8;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  color-scheme: dark;
+}

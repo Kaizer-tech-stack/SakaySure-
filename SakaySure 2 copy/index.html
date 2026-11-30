@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#146044" />
+    <title>SakaySure — Commute on your terms</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/glassmorphism.css" />
+    <link rel="stylesheet" href="./css/themes.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+    <script>
+      try {
+        const t = localStorage.getItem("sakaysure-theme") || "system";
+        document.documentElement.dataset.theme =
+          t === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="topbar glass">
+      <div class="shell header-inner">
+        <a href="#welcome" class="brand"
+          ><img
+            src="./assets/icons/favicon.svg"
+            width="36"
+            height="36"
+            alt=""
+          /><span
+            >sakaysure<span class="brand-dot">.</span
+            ><small>YOUR DAILY JOURNEY</small></span
+          ></a
+        >
+        <div class="header-actions">
+          <a class="header-signin secondary" href="#login" id="account-link"
+            >Sign in</a
+          ><span id="network-status" class="connection" role="status"
+            >Checking connection</span
+          ><label class="theme-label" for="theme">Appearance</label
+          ><select id="theme" aria-label="Appearance">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <main id="public-site" class="public-site shell" hidden>
+      <section data-public="welcome" class="landing">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="kicker">BUILT FOR THE EVERYDAY COMMUTE</span>
+            <h1>Make the journey<br />work for <em>you.</em></h1>
+            <p>
+              One place to compare familiar rides, plan your transport allowance
+              and choose the right balance of cost, time and convenience.
+            </p>
+            <div class="hero-actions">
+              <a class="primary" href="#home"
+                >Try the planner <span aria-hidden="true">→</span></a
+              ><a class="secondary" href="#login">Sign in</a>
+            </div>
+            <p class="hero-note">
+              No account needed to explore. Works offline after setup.
+            </p>
+          </div>
+          <figure class="hero-art">
+            <img
+              src="./assets/images/commute.svg"
+              alt="Illustration of a student, jeepney, train and car in a city transport corridor"
+              width="1000"
+              height="850"
+            />
+            <figcaption>Different rides. One everyday journey.</figcaption>
+          </figure>
+        </div>
+        <div class="landing-strip">
+          <div>
+            <strong>01 / Compare</strong>
+            <p>Traditional, mixed and direct rides.</p>
+          </div>
+          <div>
+            <strong>02 / Personalize</strong>
+            <p>Your budget, schedule and preferences.</p>
+          </div>
+          <div>
+            <strong>03 / Stay ready</strong>
+            <p>Saved plans and local predictions offline.</p>
+          </div>
+        </div>
+        <section class="landing-detail">
+          <div>
+            <span class="kicker">A BETTER WAY TO DECIDE</span>
+            <h2>Not just another route map.</h2>
+            <p>
+              Keep the parts of your commute that work. Explore alternatives for
+              the parts that don't. SakaySure compares your known connections
+              without insisting that the cheapest ride is always the best.
+            </p>
+          </div>
+          <div class="sample-preview glass">
+            <span class="eyebrow">SAMPLE COMMUTE · NOT LIVE DATA</span>
+            <div>
+              <b>Regular public commute</b><strong>₱60</strong
+              ><small>100 min · 2 transfers</small>
+            </div>
+            <div>
+              <b>Private car + train</b><strong>₱95</strong
+              ><small>55 min · 1 transfer</small>
+            </div>
+            <div>
+              <b>Direct private car</b><strong>₱250</strong
+              ><small>50 min · 0 transfers</small>
+            </div>
+          </div>
+        </section>
+        <footer>
+          SAKAYSURE / Student commuter project · Estimates only · No booking or
+          live fare service.
+        </footer>
+      </section>
+      <section data-public="login" class="auth-layout" hidden>
+        <div class="auth-visual">
+          <img
+            src="./assets/images/commute.svg"
+            alt="City transit illustration"
+          />
+          <div>
+            <span class="kicker">YOUR EVERYDAY JOURNEY</span>
+            <h2>Pick up where you left off.</h2>
+          </div>
+        </div>
+        <div class="auth-card glass">
+          <a href="#welcome" class="small muted">← Back to homepage</a>
+          <h1 id="auth-title">Welcome back.</h1>
+          <p class="muted" id="auth-desc">
+            Sign in to sync your personal commute records.
+          </p>
+          <div class="notice" id="auth-config" hidden>
+            Cloud login is not configured yet. Continue as guest, or follow the
+            setup guide in README.md.
+          </div>
+          <form id="auth-form">
+            <div class="field" id="email-field">
+              <label for="email">Email address</label
+              ><input id="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field" id="password-field">
+              <label for="password">Password</label>
+              <div class="password-row">
+                <input
+                  id="password"
+                  type="password"
+                  minlength="8"
+                  autocomplete="current-password"
+                  required
+                /><button id="toggle-password" type="button" class="secondary">
+                  Show
+                </button>
+              </div>
+            </div>
+            <label class="checkline" id="offline-consent"
+              ><input id="remember-offline" type="checkbox" /> Keep personal
+              data on this device for offline use (private device only)</label
+            ><button class="primary" id="auth-submit" type="submit">
+              Sign in
+            </button>
+            <p
+              id="auth-message"
+              role="status"
+              aria-live="polite"
+              class="small muted"
+            ></p>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="text-button" id="auth-switch">
+              Create account</button
+            ><button type="button" class="text-button" id="forgot-password">
+              Forgot password?
+            </button>
+          </div>
+          <a href="#home" class="secondary guest-link">Continue as guest →</a>
+        </div>
+      </section>
+    </main>
+    <div class="shell workspace" id="workspace" hidden inert>
+      <nav class="nav glass" aria-label="Main navigation">
+        <a href="#home" data-tab="home"><span data-icon="home"></span>Home</a
+        ><a href="#route" data-tab="route"
+          ><span data-icon="route"></span>My route</a
+        ><a href="#budget" data-tab="budget"
+          ><span data-icon="wallet"></span>Budget</a
+        ><a href="#history" data-tab="history"
+          ><span data-icon="history"></span>History</a
+        >
+      </nav>
+      <main id="main" tabindex="-1">
+        <section id="home" data-page="home">
+          <div class="eyebrow">
+            COMMUTE PLANNER <span class="tiny-dot"></span>
+            <span id="today-label"></span>
+          </div>
+          <h1>
+            Commute on<br class="mobile-only" />
+            your terms.
+          </h1>
+          <p class="lede">
+            Find the balance between time, money and fewer transfers.
+          </p>
+          <div id="connectivity-note" class="notice" hidden>
+            Offline · using saved estimates. Current service availability cannot
+            be verified.
+          </div>
+          <div id="data-notice" class="notice"></div>
+          <div id="saved-plan"></div>
+          <div id="home-summary" class="summary glass"></div>
+          <div class="home-grid">
+            <section class="panel">
+              <div class="section-heading">
+                <h2>Plan your next trip</h2>
+                <span class="muted small">Your preferences</span>
+              </div>
+              <form id="optimizer-form">
+                <div class="field">
+                  <label for="direction">Journey</label
+                  ><select id="direction">
+                    <option value="outbound">Home area → Campus</option>
+                    <option value="return">Campus → Home area</option>
+                  </select>
+                </div>
+                <div class="two-cols">
+                  <div class="field">
+                    <label for="trip-budget">Maximum fare (₱)</label
+                    ><input
+                      id="trip-budget"
+                      type="number"
+                      min="0"
+                      max="100000"
+                      step="0.01"
+                      required
+                      value="100"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="trip-date">Travel date</label
+                    ><input id="trip-date" type="date" required />
+                  </div>
+                  <div class="field">
+                    <label for="depart">Departure</label
+                    ><input id="depart" type="time" required value="06:25" />
+                  </div>
+                  <div class="field">
+                    <label for="arrive">Arrive by</label
+                    ><input id="arrive" type="time" required value="07:30" />
+                  </div>
+                </div>
+                <p class="small muted">
+                  Arrival earlier than departure is treated as the next day.
+                </p>
+                <fieldset>
+                  <legend>What matters most today?</legend>
+                  <div class="priorities">
+                    <label
+                      ><input
+                        type="radio"
+                        name="priority"
+                        value="balanced"
+                        checked
+                      /><span
+                        ><b>Balanced</b><small>Time, cost, ease</small></span
+                      ></label
+                    ><label
+                      ><input type="radio" name="priority" value="cost" /><span
+                        ><b>Save money</b><small>Lowest fare</small></span
+                      ></label
+                    ><label
+                      ><input type="radio" name="priority" value="time" /><span
+                        ><b>Save time</b><small>Shortest trip</small></span
+                      ></label
+                    ><label
+                      ><input
+                        type="radio"
+                        name="priority"
+                        value="comfort"
+                      /><span
+                        ><b>Less hassle</b><small>Fewer transfers</small></span
+                      ></label
+                    >
+                  </div>
+                </fieldset>
+                <details class="recovery">
+                  <summary>
+                    Already travelling? Recalculate remaining trip
+                  </summary>
+                  <div class="two-cols">
+                    <div class="field">
+                      <label for="recovery-start">Current stop</label
+                      ><select id="recovery-start">
+                        <option value="">Start of journey</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="spent-fare">Fare already spent (₱)</label
+                      ><input
+                        id="spent-fare"
+                        type="number"
+                        min="0"
+                        step=".01"
+                        value="0"
+                      />
+                    </div>
+                  </div>
+                  <p class="small muted">
+                    Set Departure to your current time. The planner subtracts
+                    money already spent from the maximum fare.
+                  </p>
+                </details>
+                <div id="availability" class="field"></div>
+                <button class="primary" type="submit">
+                  Optimize my commute <span aria-hidden="true">→</span>
+                </button>
+                <p id="form-error" role="alert" class="error"></p>
+              </form>
+            </section>
+            <section class="results-area" aria-label="Commute recommendations">
+              <div class="section-heading">
+                <h2>Compare options</h2>
+                <span class="small muted">Estimated</span>
+              </div>
+              <div id="results" aria-live="polite">
+                <div class="empty panel">
+                  <span data-icon="route"></span>
+                  <h3>Ready when you are.</h3>
+                  <p>
+                    Set your budget and schedule to compare your known
+                    transportation connections.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+        <section id="route" data-page="route" hidden>
+          <div class="eyebrow">PERSONAL ROUTES</div>
+          <h1>My commute.</h1>
+          <p class="lede">
+            Edit the known connections for your outbound and return trips. Use
+            public landmarks, not exact home addresses.
+          </p>
+          <div class="notice">
+            All initial connections are fictional demo data, not verified routes
+            or live fare quotes. Replace them with your own estimates.
+          </div>
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Transportation connections</h2>
+              <button class="secondary" id="reset-routes" type="button">
+                Reset demo
+              </button>
+            </div>
+            <div class="field">
+              <label for="route-direction">Direction</label
+              ><select id="route-direction">
+                <option value="outbound">Outbound</option>
+                <option value="return">Return</option>
+              </select>
+            </div>
+            <div id="route-list"></div>
+            <button class="secondary full" id="add-edge" type="button">
+              + Add a connection
+            </button>
+          </section>
+        </section>
+        <section id="budget" data-page="budget" hidden>
+          <div class="eyebrow">WEEKLY ALLOWANCE</div>
+          <h1>Make it last.</h1>
+          <p class="lede">
+            Keep your commute spending visible, one trip at a time.
+          </p>
+          <section class="summary glass" id="budget-summary"></section>
+          <section class="panel">
+            <h2>Set your weekly allowance</h2>
+            <form id="budget-form" class="inline-form">
+              <div class="field">
+                <label for="weekly-budget">Allowance (₱)</label
+                ><input
+                  id="weekly-budget"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <button class="primary" type="submit">Save allowance</button>
+            </form>
+            <p id="budget-message" role="status" class="small muted"></p>
+          </section>
+          <section class="panel">
+            <h2>This week's recorded spending</h2>
+            <div id="week-bars"></div>
+            <p class="small muted">
+              Totals use recorded expenses, not planned trips. Plan remaining
+              school trips below; actual expenses stay separate.
+            </p>
+          </section>
+          <section class="panel weekly-planner">
+            <h2>Plan remaining trips this week</h2>
+            <p class="small muted">
+              Add each upcoming journey and its deadline. The planner evaluates
+              known routes together within your remaining weekly allowance.
+            </p>
+            <div id="weekly-trips"></div>
+            <div class="weekly-actions">
+              <button class="secondary" type="button" id="add-week-trip">
+                + Add trip</button
+              ><button class="primary" type="button" id="plan-week">
+                Optimize week
+              </button>
+            </div>
+            <div id="weekly-results" aria-live="polite"></div>
+          </section>
+          <section class="panel">
+            <h2>Account & data</h2>
+            <p id="account-status" class="small muted">
+              Guest mode · local records only.
+            </p>
+            <div class="weekly-actions">
+              <button class="secondary" id="sync-now" type="button" hidden>
+                Sync now</button
+              ><button class="secondary" id="sign-out" type="button" hidden>
+                Sign out</button
+              ><a class="secondary" href="#login" id="budget-login">Sign in</a>
+            </div>
+            <p id="sync-message" role="status" class="small muted"></p>
+          </section>
+        </section>
+        <section id="history" data-page="history" hidden>
+          <div class="eyebrow">PERSONAL TRAVEL DATA</div>
+          <h1>Every trip counts.</h1>
+          <p class="lede">
+            Log actual segment times and fares to improve estimates. Records are
+            saved locally or synchronized if signed in.
+          </p>
+          <section class="panel">
+            <h2>Record a completed connection</h2>
+            <form id="history-form">
+              <div class="field">
+                <label for="history-edge">Connection</label
+                ><select id="history-edge" required></select>
+              </div>
+              <div class="two-cols">
+                <div class="field">
+                  <label for="history-date">Date</label
+                  ><input id="history-date" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="history-time">Time reached pickup point</label
+                  ><input
+                    id="history-time"
+                    type="time"
+                    required
+                    value="06:25"
+                  />
+                </div>
+                <div class="field">
+                  <label for="actual-fare">Actual fare (₱)</label
+                  ><input
+                    id="actual-fare"
+                    type="number"
+                    min="0"
+                    max="100000"
+                    step="0.01"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="actual-wait">Waiting minutes</label
+                  ><input
+                    id="actual-wait"
+                    type="number"
+                    min="0"
+                    max="1440"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="actual-ride">Ride / walk minutes</label
+                  ><input
+                    id="actual-ride"
+                    type="number"
+                    min="1"
+                    max="1440"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="primary">
+                Save actual connection
+              </button>
+              <p id="history-message" role="status" class="small muted"></p>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Recorded connections</h2>
+              <button id="clear-history" class="secondary" type="button">
+                Clear history
+              </button>
+            </div>
+            <div id="history-list"></div>
+          </section>
+        </section>
+        <footer>
+          SakaySure v0.9 · Estimates are not confirmed fares or arrival
+          guarantees. <span id="offline-ready" role="status"></span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="edge-dialog">
+      <form id="edge-form">
+        <div class="section-heading">
+          <h2 id="edge-title">Connection</h2>
+          <button
+            class="secondary"
+            id="close-edge"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <div class="two-cols">
+          <div class="field">
+            <label for="edge-from">From</label
+            ><input
+              id="edge-from"
+              required
+              maxlength="70"
+              placeholder="Home area"
+            />
+          </div>
+          <div class="field">
+            <label for="edge-to">To</label
+            ><input
+              id="edge-to"
+              required
+              maxlength="70"
+              placeholder="Station"
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label for="edge-mode">Mode</label
+          ><select id="edge-mode">
+            <option>Tricycle</option>
+            <option>Jeepney</option>
+            <option>Train</option>
+            <option>Bus</option>
+            <option>Private car</option>
+            <option>Walking</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="two-cols">
+          <div class="field">
+            <label for="edge-fare">Estimated fare (₱)</label
+            ><input
+              id="edge-fare"
+              type="number"
+              min="0"
+              max="100000"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="edge-wait">Waiting minutes</label
+            ><input id="edge-wait" type="number" min="0" max="1440" required />
+          </div>
+          <div class="field">
+            <label for="edge-ride">Ride / walk minutes</label
+            ><input id="edge-ride" type="number" min="1" max="1440" required />
+          </div>
+          <div class="field">
+            <label for="edge-status">Availability</label
+            ><select id="edge-status">
+              <option value="unknown">Unverified</option>
+              <option value="available">User confirmed</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-cols">
+          <div class="field">
+            <label for="edge-open">First service (optional)</label
+            ><input id="edge-open" type="time" />
+          </div>
+          <div class="field">
+            <label for="edge-close">Last boarding (optional)</label
+            ><input id="edge-close" type="time" />
+          </div>
+        </div>
+        <p class="small muted">
+          Use matching location names to connect legs. For demo endpoints, use
+          “Home area” and “Campus”. Enter both service times or leave both
+          blank.
+        </p>
+        <p id="edge-error" role="alert" class="error"></p>
+        <button class="primary" type="submit">Save connection</button>
+      </form>
+    </dialog>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

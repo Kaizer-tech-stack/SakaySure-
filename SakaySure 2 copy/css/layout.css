@@ -1,0 +1,123 @@
+.shell {
+  max-width: 1200px;
+  margin: auto;
+  padding-inline: 28px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 !important;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.brand small {
+  display: block;
+  font-size: 0.52rem;
+  letter-spacing: 0.13em;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.brand-dot {
+  color: var(--brand);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.header-actions select {
+  min-width: 88px;
+  width: auto;
+  padding: 6px 10px;
+  min-height: 40px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 38px;
+}
+.nav {
+  position: sticky;
+  top: 110px;
+  height: max-content;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 18px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  min-height: 48px;
+  font-weight: 600;
+}
+.nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 20px;
+  align-items: start;
+}
+.two-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.results-area {
+  min-width: 0;
+}
+.inline-form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.inline-form .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+.inline-form .primary {
+  width: auto;
+}
+.full {
+  width: 100%;
+}
+main {
+  min-width: 0;
+}

@@ -1,0 +1,22 @@
+:root {
+  --bg: #edf2ec;
+  --surface: #fafcf9;
+  --ink: #182820;
+  --muted: #53675a;
+  --line: #cdd8cf;
+  --brand: #146044;
+  --on-brand: #fff;
+  --accent: #dbeadf;
+  --glass: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --danger: #9e3428;
+  --radius: 18px;
+  --shadow: 0 12px 40px rgba(25, 55, 35, 0.06);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color-scheme: light;
+}
